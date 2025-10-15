@@ -14,9 +14,11 @@
     <name>demo-deploy</name>
     <description>demo-deploy</description>
 
-    <build>
-        <finalName>${project.name}</finalName>
-    </build>
+<!--    <build>-->
+<!--        <finalName>${project.name}</finalName>-->
+<!--    </build>-->
+
+
     <properties>
         <java.version>17</java.version>
     </properties>
@@ -39,6 +41,7 @@
     </dependencies>
 
     <build>
+        <finalName>${project.name}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
