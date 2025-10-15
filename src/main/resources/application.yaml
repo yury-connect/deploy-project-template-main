@@ -1,8 +1,15 @@
 server:
   port: 9999
+
 telegram:
   token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI
   channel: -1002331708230
+
 spring:
   main:
     web-application-type: none
+#    web-application-type: none # 'servlet' для веб-приложения
+
+logging:
+  level:
+    com.itm.space.demodeploy: DEBUG
