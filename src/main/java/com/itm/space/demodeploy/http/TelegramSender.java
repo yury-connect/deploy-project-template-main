@@ -2,7 +2,6 @@ package com.itm.space.demodeploy.http;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -12,8 +11,8 @@ import org.springframework.web.client.RestClient;
 import java.util.HashMap;
 import java.util.Map;
 
+
 @Component
-@RequiredArgsConstructor
 @Slf4j
 public class TelegramSender {
 
@@ -33,27 +32,30 @@ public class TelegramSender {
     }
 
 
-    public void sendMessage(String message) throws JsonProcessingException {
+    public void sendMessage(String message) {
         Map<String,String> payload = new HashMap<>();
         payload.put("chat_id", channelId);
         payload.put("text",message);
+        payload.put("parse_mode", "HTML"); // Поддержка HTML разметки
 
-        String json = new ObjectMapper().writeValueAsString(payload);
 
         try {
+            String json = objectMapper.writeValueAsString(payload);
+
             String result = restClient.post()
                     .uri(String.format("https://api.telegram.org/bot%s/sendMessage", botToken))
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(json)
                     .retrieve()
                     .body(String.class);
+            log.debug("Сообщение успешно отправлено в Telegram. Response: {}: ", result);
 
-//            System.out.println("Telegram API Response: " + result);
-            log.debug("Telegram API Response: " + result);
+        } catch (JsonProcessingException e) {
+            log.error("Ошибка сериализации JSON при отправке сообщения в Telegram: {}", e.getMessage());
+
         } catch (Exception e) {
-//            System.err.println("Ошибка при отправке сообщения в Telegram: " + e.getMessage());
-            log.error("Ошибка при отправке сообщения в Telegram: " + e.getMessage());
-            e.printStackTrace();
+            log.error("Ошибка при отправке сообщения в Telegram: {}", e.getMessage());
+
         }
     }
 }

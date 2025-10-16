@@ -22,23 +22,25 @@ public class DemoDeployApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Форматируем сообщение по заданию
         String message = formatStartupMessage();
         telegramSender.sendMessage(message);
-        log.debug("Сообщение отправлено в Telegram канал!");
-//        System.out.println("Сообщение отправлено в Telegram канал!");
+        log.debug("Сообщение отправлено в Telegram канал! {}", message);
     }
 
+    /*
+    По заданию формат отсылаемого сообщения следующий:
+        Приложение: <название приложения>
+        Версия: <версия>
+        Автор: <имя | ник | емейл> (любой параметр)
+     */
     private String formatStartupMessage() {
-        return String.format(
-                "🚀 Приложение 'deploy-project-template' запущено!%n%n" +
-//                        "📅 Время запуска: %s%n" +
-//                        "🖥️ Порт: 9999%n" +
-//                        "📊 Статус: ✅ Активно%n%n" +
-//                        "Версия: v0.0.1%n" +
-//                        "Автор: Лапицкий Юрий%n" +
-                        "Приложение успешно развернуто и готово к работе!",
-                java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss"))
-        );
+        String application = "deploy-project-template";
+        String version = "1.0.1 / " + java.time.LocalDateTime.now()
+                .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss"));
+        String author = "Юрий Лапицкий";
+        String telegram = "@Yury_connect";
+
+        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg:%s",
+                application, version, author, telegram);
     }
 }
