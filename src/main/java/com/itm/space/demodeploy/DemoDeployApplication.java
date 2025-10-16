@@ -3,6 +3,7 @@ package com.itm.space.demodeploy;
 import com.itm.space.demodeploy.http.TelegramSender;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -15,6 +16,17 @@ public class DemoDeployApplication implements CommandLineRunner {
 
     private final TelegramSender telegramSender;
 
+    @Value("${app.name}")
+    String appName;
+
+    @Value("${app.version}")
+    private String appVersion;
+
+    @Value("${app.author}")
+    String appAuthor;
+
+    @Value("${app.author-telegram}")
+    String appTelegram;
 
     public static void main(String[] args) {
         SpringApplication.run(DemoDeployApplication.class, args);
@@ -24,7 +36,7 @@ public class DemoDeployApplication implements CommandLineRunner {
     public void run(String... args) throws Exception {
         String message = formatStartupMessage();
         telegramSender.sendMessage(message);
-        log.debug("Сообщение отправлено в Telegram канал! {}", message);
+        log.debug("Сообщение отправлено в Telegram канал!\n\n{}", message);
     }
 
     /*
@@ -34,13 +46,10 @@ public class DemoDeployApplication implements CommandLineRunner {
         Автор: <имя | ник | емейл> (любой параметр)
      */
     private String formatStartupMessage() {
-        String application = "deploy-project-template";
-        String version = "1.0.1 / " + java.time.LocalDateTime.now()
+        String versionMessage = appVersion + " / " + java.time.LocalDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss"));
-        String author = "Юрий Лапицкий";
-        String telegram = "@Yury_connect";
 
-        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg:%s",
-                application, version, author, telegram);
+        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg:@%s",
+                appName, versionMessage, appAuthor, appTelegram);
     }
 }

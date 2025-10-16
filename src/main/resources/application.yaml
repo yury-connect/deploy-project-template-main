@@ -13,3 +13,10 @@ spring:
 logging:
   level:
     com.itm.space.demodeploy: DEBUG
+
+app:
+  name: deploy-project-template
+  version: v1.0.1
+  author: Юрий Лапицкий
+  author-telegram: Yury_connect
+  author-email: yury.connect@gmail.com
