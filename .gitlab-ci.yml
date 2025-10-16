@@ -1,0 +1,39 @@
+#Этапы(pipelines) твоей сборки
+stages:
+  - deploy
+  - send
+
+cache:
+  paths:
+    - .m2/repository
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+deploy:
+  stage: deploy
+  tags:
+    #необходимо для выбора нужного раннера
+    - DIND
+  image: maven:3-openjdk-17
+  script:
+    #классический maven deploy с указанием файла настроек
+    - 'mvn clean deploy -s ci_settings.xml'
+  artifacts:
+    name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
+    paths:
+      - "**/target"
+  only:
+    - tags
+send:
+  stage: send
+  tags:
+    - DIND
+  image: maven:3-openjdk-17
+  artifacts:
+    name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
+    paths:
+      - "**/target"
+  script:
+    - <подумай какой скрипт тут написать>
+  only:
+    - tags
