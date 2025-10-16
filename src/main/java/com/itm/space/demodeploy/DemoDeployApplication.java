@@ -35,7 +35,7 @@ public class DemoDeployApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         String message = formatStartupMessage();
-        telegramSender.sendMessage(message);
+//        telegramSender.sendMessage(message);
         log.debug("Сообщение отправлено в Telegram канал!\n\n{}", message);
     }
 

@@ -7,8 +7,7 @@ telegram:
 
 spring:
   main:
-    web-application-type: none
-#    web-application-type: none # 'servlet' для веб-приложения
+    web-application-type: none # 'servlet' для веб-приложения
 
 logging:
   level:
