@@ -35,5 +35,13 @@ send:
       - "**/target"
   script:
     - <подумай какой скрипт тут написать>
+#    - ls -l target/
+#    - java -jar target/demo-deploy.jar
+
   only:
     - tags
+
+#  посмотреть все доступные переменные
+debug:
+  script:
+    - env | sort
