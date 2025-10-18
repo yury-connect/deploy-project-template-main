@@ -49,10 +49,10 @@ public class DemoDeployApplication implements CommandLineRunner {
         Автор: <имя | ник | емейл> (любой параметр)
      */
     private String formatStartupMessage() {
-        String versionMessage = appVersion + " / " + java.time.LocalDateTime.now()
+        String versionMessage = appVersion + " // " + java.time.LocalDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss"));
 
-        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg:@%s | emai:%s",
+        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg: @%s | e-mai: %s",
                 appName, versionMessage, appAuthor, appTelegram, appEmail);
     }
 }
