@@ -54,7 +54,7 @@ public class DemoDeployApplication implements CommandLineRunner {
      */
     private String formatStartupMessage() {
         String versionMessage = appVersion + " // " + java.time.ZonedDateTime.now(java.time.ZoneId.of("Europe/Moscow"))
-                .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss"));
+                .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss_VV(OOOO)"));
 
         return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg: @%s | e-mai: %s",
                 appName, versionMessage, appAuthor, appTelegram, appEmail);
