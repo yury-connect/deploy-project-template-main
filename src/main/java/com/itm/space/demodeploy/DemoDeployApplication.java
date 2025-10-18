@@ -16,17 +16,20 @@ public class DemoDeployApplication implements CommandLineRunner {
 
     private final TelegramSender telegramSender;
 
-    @Value("${app.name}")
+    @Value("${project-info.name}")
     String appName;
 
-    @Value("${app.version}")
+    @Value("${project-info.version}")
     private String appVersion;
 
-    @Value("${app.author}")
+    @Value("${user-info.name}")
     String appAuthor;
 
-    @Value("${app.author-telegram}")
+    @Value("${user-info.telegram}")
     String appTelegram;
+
+    @Value("${user-info.email}")
+    String appEmail;
 
     public static void main(String[] args) {
         SpringApplication.run(DemoDeployApplication.class, args);
@@ -35,7 +38,7 @@ public class DemoDeployApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         String message = formatStartupMessage();
-//        telegramSender.sendMessage(message);
+        telegramSender.sendMessage(message);
         log.debug("Сообщение отправлено в Telegram канал!\n\n{}", message);
     }
 
@@ -49,7 +52,7 @@ public class DemoDeployApplication implements CommandLineRunner {
         String versionMessage = appVersion + " / " + java.time.LocalDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss"));
 
-        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg:@%s",
-                appName, versionMessage, appAuthor, appTelegram);
+        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg:@%s | emai:%s",
+                appName, versionMessage, appAuthor, appTelegram, appEmail);
     }
 }

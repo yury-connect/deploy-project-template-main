@@ -3,6 +3,8 @@ stages:
   - deploy
   - send
 
+# Что делает: Кэширует зависимости Maven между запусками pipeline    ////
+# Зачем: Ускоряет последующие сборки - зависимости не скачиваются заново    ////
 cache:
   paths:
     - .m2/repository
@@ -13,26 +15,41 @@ deploy:
   stage: deploy
   tags:
     #необходимо для выбора нужного раннера
+    #Что делает: Выбирает runner с тегом DIND (Docker-in-Docker)    ////
+    #Зачем: Для выполнения в изолированной Docker-среде    ////
     - DIND
+    # Что делает: Определяет среду выполнения    ////
+    # Зачем: Обеспечивает воспроизводимость сборки    ////
   image: maven:3-openjdk-17
   script:
     #классический maven deploy с указанием файла настроек
-    - 'mvn clean deploy -s ci_settings.xml'
+    - mvn clean deploy -s ci_settings.xml # Убрал лишние кавычки ''
   artifacts:
     name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
     paths:
-      - "**/target"
+      - "**/target" # передаём все файлы из "**/target"
+#      - "**/target/*.jar" # - передаём только JAR файлы    ////
+#      - "**/target/*.war" # - передаём только WAR файлы    ////
+    expire_in: 1 hour #  - автоматически удаляет артефакты через час/ Экономит дисковое пространство
+  # Что делает: Запускает pipeline только для тегов    ////
+  # Зачем: Обеспечивает сборку только для релизных версий    ////
   only:
     - tags
 send:
   stage: send
   tags:
     - DIND
-  image: maven:3-openjdk-17
-  artifacts:
-    name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
-    paths:
-      - "**/target"
+#  image: maven:3-openjdk-17 # (тяжёлый, ~500MB)
+  image: curlimages/curl:latest  # (лёгкий, ~10MB)
+#  ✅ Добавлено
+#  Что делает: Указывает, что этап send зависит от deploy
+#  Зачем: Гарантирует, что артефакты из deploy будут доступны в send
+  dependencies:
+    - deploy
+#  artifacts: # ❌ УДАЛИТЬ - дублирование    ////
+#    name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG" # ❌ УДАЛИТЬ - дублирование    ////
+#    paths: # ❌ УДАЛИТЬ - дублирование    ////
+#      - "**/target" # ❌ УДАЛИТЬ - дублирование    ////
   script:
     - <подумай какой скрипт тут написать>
 #    - ls -l target/
@@ -41,7 +58,9 @@ send:
   only:
     - tags
 
-#  посмотреть все доступные переменные
+# посмотреть все доступные переменные
 debug:
+  stage: .pre
   script:
     - env | sort
+  when: always

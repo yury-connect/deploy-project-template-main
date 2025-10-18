@@ -1,9 +1,12 @@
 server:
   port: 9999
 
+# токен бота и ID чата/канала.
 telegram:
-  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI
-  channel: -1002331708230
+#  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI
+#  channel: -1002331708230
+  token: 8465737278:AAHXmk2AuwDV-AlWx9tz1rWeUU8L8xNEOO0
+  channel: -1003001469898
 
 spring:
   main:
@@ -13,9 +16,38 @@ logging:
   level:
     com.itm.space.demodeploy: DEBUG
 
-app:
-  name: deploy-project-template
-  version: v1.0.1
-  author: Юрий Лапицкий
-  author-telegram: Yury_connect
-  author-email: yury.connect@gmail.com
+#app:
+##  name: deploy-project-template
+##  version: v1.0.1
+##  author: Юрий Лапицкий
+##  author-telegram: Yury_connect
+##  author-email: yury.connect@gmail.com
+#
+#  app-name: ${CI_PROJECT_NAME:test}
+#  app-version: ${CI_COMMIT_TAG:test}
+#  author-name: ${GITLAB_USER_NAME:test}
+#  author-email: ${GITLAB_USER_EMAIL}
+#
+#  author-telegram: Yury_connect
+
+user-info:
+#  login: ${GITLAB_USER_LOGIN}      # username
+  name: ${GITLAB_USER_NAME:default_userName}        # полное имя   // Автор
+  email: ${GITLAB_USER_EMAIL:default_user@email.ru}      # email
+  telegram: Yury_connect
+
+project-info:
+  name: ${CI_PROJECT_NAME:default_projectName}            # Имя проекта ("my-app")   // Приложение
+#  title: ${CI_PROJECT_TITLE}          # Название проекта ("My Awesome App")
+#  path: ${CI_PROJECT_PATH}            # Полный путь ("group/subgroup/project")
+#  namespace: ${CI_PROJECT_NAMESPACE}  # Группа ("my-company")
+#  url: ${CI_PROJECT_URL}              # URL проекта
+#  id: ${CI_PROJECT_ID}                # Числовой ID ("54321")
+#  version: ${CI_COMMIT_TAG:-${CI_COMMIT_REF_SLUG:-snapshot}}  # Тег → ветка → "snapshot"   // Версия
+  version: ${CI_COMMIT_TAG::default_0.0.0}  # Тег → ветка → "snapshot"   // Версия
+
+#environment:
+#  job-id: ${CI_JOB_ID}                 # Уникальный ID задачи
+#  pipeline-id: ${CI_PIPELINE_ID}       # ID пайплайна
+#  runner-id: ${CI_RUNNER_ID}           # ID раннера
+#  server-version: ${CI_SERVER_VERSION} # Версия GitLab
