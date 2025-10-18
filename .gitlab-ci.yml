@@ -1,5 +1,6 @@
 #Этапы(pipelines) твоей сборки
 stages:
+  - .pre
   - deploy
   - send
 
@@ -10,6 +11,26 @@ cache:
     - .m2/repository
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+# Тестовый job для проверки DIND
+test_dind_fix:
+  stage: .pre
+  tags:
+    - DIND
+  image: docker:latest
+  script:
+    - docker --version
+    - docker run --rm hello-world
+    - echo "✅ DIND is now working!"
+
+
+# посмотреть все доступные переменные
+debug:
+  stage: .pre
+  script:
+    - env | sort
+  when: always
+
 
 deploy:
   stage: deploy
@@ -24,8 +45,8 @@ deploy:
   script:
     #классический maven deploy с указанием файла настроек
     - mvn clean deploy -s ci_settings.xml # Убрал лишние кавычки ''
-    - echo "DIND Runner is working!" #    ////
-    - docker --version #    ////
+#    - echo "DIND Runner is working!" #    ////✅ Убрал docker команды из deploy - они не работают в maven контейнере
+#    - docker --version #    ////✅ Убрал docker команды из deploy - они не работают в maven контейнере
   artifacts:
     name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
     paths:
@@ -54,15 +75,10 @@ send:
 #      - "**/target" # ❌ УДАЛИТЬ - дублирование    ////
   script:
     - <подумай какой скрипт тут написать>
+    - echo "Send stage - add your deployment logic here" # ✅ Добавил базовый скрипт в send stage
+    - find target/ -name "*.jar" -type f # ✅ Добавил базовый скрипт в send stage
 #    - ls -l target/
 #    - java -jar target/demo-deploy.jar
 
   only:
     - tags
-
-# посмотреть все доступные переменные
-debug:
-  stage: .pre
-  script:
-    - env | sort
-  when: always

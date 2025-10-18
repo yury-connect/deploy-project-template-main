@@ -56,4 +56,3 @@ public class DemoDeployApplication implements CommandLineRunner {
                 appName, versionMessage, appAuthor, appTelegram, appEmail);
     }
 }
-
