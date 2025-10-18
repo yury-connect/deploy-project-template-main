@@ -1,6 +1,6 @@
 #Этапы(pipelines) твоей сборки
 stages:
-  - .pre
+#  - .pre
   - deploy
   - send
 
@@ -12,26 +12,26 @@ cache:
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
 
-# Тестовый job для проверки DIND
-test_dind_fix:
-  stage: .pre
-  tags:
-    - DIND
-  image: docker:latest
-  variables:
-    DOCKER_HOST: "tcp://host.docker.internal:2375"
-  script:
-    - docker --version
-    - docker run --rm hello-world
-    - echo "✅ DIND is now working!"
-
-
-# посмотреть все доступные переменные
-debug:
-  stage: .pre
-  script:
-    - env | sort
-  when: always
+## Тестовый job для проверки DIND
+#test_dind_fix:
+#  stage: .pre
+#  tags:
+#    - DIND
+#  image: docker:latest
+#  variables:
+#    DOCKER_HOST: "tcp://host.docker.internal:2375"
+#  script:
+#    - docker --version
+#    - docker run --rm hello-world
+#    - echo "✅ DIND is now working!"
+#
+#
+## посмотреть все доступные переменные
+#debug:
+#  stage: .pre
+#  script:
+#    - env | sort
+#  when: always
 
 
 deploy:
@@ -76,7 +76,7 @@ send:
 #    paths: # ❌ УДАЛИТЬ - дублирование    ////
 #      - "**/target" # ❌ УДАЛИТЬ - дублирование    ////
   script:
-    - <подумай какой скрипт тут написать>
+#    - <подумай какой скрипт тут написать>
     - echo "Send stage - add your deployment logic here" # ✅ Добавил базовый скрипт в send stage
     - find target/ -name "*.jar" -type f # ✅ Добавил базовый скрипт в send stage
 #    - ls -l target/
