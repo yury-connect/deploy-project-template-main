@@ -31,9 +31,12 @@ public class DemoDeployApplication implements CommandLineRunner {
     @Value("${user-info.email}")
     String appEmail;
 
+
+
     public static void main(String[] args) {
         SpringApplication.run(DemoDeployApplication.class, args);
     }
+
 
     @Override
     public void run(String... args) throws Exception {
@@ -41,6 +44,7 @@ public class DemoDeployApplication implements CommandLineRunner {
         telegramSender.sendMessage(message);
         log.debug("Сообщение отправлено в Telegram канал!\n\n{}", message);
     }
+
 
     /*
     По заданию формат отсылаемого сообщения следующий:
