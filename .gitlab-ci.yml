@@ -24,6 +24,8 @@ deploy:
   script:
     #классический maven deploy с указанием файла настроек
     - mvn clean deploy -s ci_settings.xml # Убрал лишние кавычки ''
+    - echo "DIND Runner is working!" #    ////
+    - docker --version #    ////
   artifacts:
     name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
     paths:
