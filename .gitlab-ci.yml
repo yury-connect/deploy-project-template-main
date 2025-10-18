@@ -18,6 +18,8 @@ test_dind_fix:
   tags:
     - DIND
   image: docker:latest
+  variables:
+    DOCKER_HOST: "tcp://host.docker.internal:2375"
   script:
     - docker --version
     - docker run --rm hello-world
