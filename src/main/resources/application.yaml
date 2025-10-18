@@ -3,10 +3,10 @@ server:
 
 # токен бота и ID чата/канала.
 telegram:
-  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI
-  channel: -1002331708230
-#  token: 8465737278:AAHXmk2AuwDV-AlWx9tz1rWeUU8L8xNEOO0
-#  channel: -1003001469898
+#  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI
+#  channel: -1002331708230
+  token: 8465737278:AAHXmk2AuwDV-AlWx9tz1rWeUU8L8xNEOO0
+  channel: -1003001469898
 
 spring:
   main:
