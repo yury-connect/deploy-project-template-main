@@ -58,9 +58,9 @@ public class DemoDeployApplication implements CommandLineRunner {
 
         return String.format("<b>Приложение</b>: %s\n<b>Версия</b>: %s\n<b>Автор</b>: %s " +
                         "| <a href=\"https://t.me/%s\">Telegram</a> " +
-//                      "| <a href=\"https://mail.google.com/mail/?view=cm&fs=1&to=%s\">e-mail</a>",
+                      "| <a href=\"https://mail.google.com/mail/?view=cm&fs=1&to=%s\">e-mail</a>",
 //                      "| <a href=\"https://mail.google.com/mail/?view=cm&to=%s\">e-mail</a>",
-                        "| <a href=\"https://mailto.link/%s\">e-mail</a>",
+//                        "| <a href=\"https://mailto.link/%s\">e-mail</a>",
                 appName, versionMessage, appAuthor, appTelegram, appEmail);
     }
 }
