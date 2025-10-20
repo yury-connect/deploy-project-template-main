@@ -23,8 +23,6 @@ pre_flight_check:
   tags:
     - DIND
   image: maven:3-openjdk-17
-  before_script:
-    - apk add --no-cache curl jq grep
   script:
     - echo "🚀 Pre-flight проверка..."
 
