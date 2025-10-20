@@ -1,12 +1,11 @@
 server:
   port: 9999
 
-# токен бота и ID чата/канала.
 telegram:
-#  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI
-#  channel: -1002331708230
-  token: 8465737278:AAHXmk2AuwDV-AlWx9tz1rWeUU8L8xNEOO0
-  channel: -1003001469898
+#  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI   # ITM токен бота
+#  channel: -1002331708230   # ITM ID чата/канала.
+  token: 8465737278:AAHXmk2AuwDV-AlWx9tz1rWeUU8L8xNEOO0   # Мой тестовый токен бота
+  channel: -1003001469898   # Мой тестовый ID чата/канала.
 
 spring:
   main:
@@ -15,20 +14,6 @@ spring:
 logging:
   level:
     com.itm.space.demodeploy: DEBUG
-
-#app:
-##  name: deploy-project-template
-##  version: v1.0.1
-##  author: Юрий Лапицкий
-##  author-telegram: Yury_connect
-##  author-email: yury.connect@gmail.com
-#
-#  app-name: ${CI_PROJECT_NAME:test}
-#  app-version: ${CI_COMMIT_TAG:test}
-#  author-name: ${GITLAB_USER_NAME:test}
-#  author-email: ${GITLAB_USER_EMAIL}
-#
-#  author-telegram: Yury_connect
 
 user-info:
 #  login: ${GITLAB_USER_LOGIN}      # username
@@ -44,7 +29,7 @@ project-info:
 #  url: ${CI_PROJECT_URL}              # URL проекта
 #  id: ${CI_PROJECT_ID}                # Числовой ID ("54321")
 #  version: ${CI_COMMIT_TAG:-${CI_COMMIT_REF_SLUG:-snapshot}}  # Тег → ветка → "snapshot"   // Версия
-  version: ${CI_COMMIT_TAG::default_0.0.0}  # Тег → ветка → "snapshot"   // Версия
+  version: ${CI_COMMIT_TAG:default_0.0.0}  # Тег"   // Версия
 
 #environment:
 #  job-id: ${CI_JOB_ID}                 # Уникальный ID задачи
