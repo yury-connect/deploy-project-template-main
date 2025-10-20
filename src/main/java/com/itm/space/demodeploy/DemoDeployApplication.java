@@ -54,9 +54,9 @@ public class DemoDeployApplication implements CommandLineRunner {
      */
     private String formatStartupMessage() {
         String versionMessage = appVersion + " // " + java.time.ZonedDateTime.now(java.time.ZoneId.of("Europe/Moscow"))
-                .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss_VV(OOOO)"));
+                .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss VV(OOOO)"));
 
-        return String.format("Приложение: %s\nВерсия: %s\nАвтор: %s | tg: @%s | e-mai: %s",
+        return String.format("<b>Приложение</b>: %s\n<b>Версия</b>: %s\n<b>Автор</b>: %s | <a href=\"https://t.me/%s\">Telegram</a> | <a href=\"mailto:%s\">e-mail</a>",
                 appName, versionMessage, appAuthor, appTelegram, appEmail);
     }
 }

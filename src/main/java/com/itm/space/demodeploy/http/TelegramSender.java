@@ -35,7 +35,7 @@ public class TelegramSender {
     public void sendMessage(String message) {
         Map<String,String> payload = new HashMap<>();
         payload.put("chat_id", channelId);
-        payload.put("text",message);
+        payload.put("text", message);
         payload.put("parse_mode", "HTML"); // Поддержка HTML разметки
 
 
