@@ -56,7 +56,11 @@ public class DemoDeployApplication implements CommandLineRunner {
         String versionMessage = appVersion + " // " + java.time.ZonedDateTime.now(java.time.ZoneId.of("Europe/Moscow"))
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH:mm:ss VV(OOOO)"));
 
-        return String.format("<b>Приложение</b>: %s\n<b>Версия</b>: %s\n<b>Автор</b>: %s | <a href=\"https://t.me/%s\">Telegram</a> | <a href=\"https://mail.google.com/mail/?view=cm&fs=1&to=%s\">e-mail</a>",
+        return String.format("<b>Приложение</b>: %s\n<b>Версия</b>: %s\n<b>Автор</b>: %s " +
+                        "| <a href=\"https://t.me/%s\">Telegram</a> " +
+//                      "| <a href=\"https://mail.google.com/mail/?view=cm&fs=1&to=%s\">e-mail</a>",
+//                      "| <a href=\"https://mail.google.com/mail/?view=cm&to=%s\">e-mail</a>",
+                        "| <a href=\"https://mailto.link/%s\">e-mail</a>",
                 appName, versionMessage, appAuthor, appTelegram, appEmail);
     }
 }
