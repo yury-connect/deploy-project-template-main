@@ -1,6 +1,6 @@
 image:
   name: maven:3-openjdk-17
-  pull_policy: if-not-present
+  pull_policy: if-not-present # есть ли образ локально. Нет - загружает из registry
 
   #Этапы(pipelines) твоей сборки
 stages:
