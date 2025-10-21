@@ -2,10 +2,10 @@ server:
   port: 9999
 
 telegram:
-#  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI   # ITM: токен бота // канал: @deploy_notification_itm;
-#  channel: -1002331708230   # ITM: ID чата/канала // канал: @deploy_notification_itm;
-  token: 8465737278:AAHXmk2AuwDV-AlWx9tz1rWeUU8L8xNEOO0   # Мой тестовый токен бота // канал: @gitlub_notifications;
-  channel: -1003001469898   # Мой тестовый ID чата/канала // канал: @gitlub_notifications;
+  token: 8199259719:AAFvj9Py1dm6rIjWwb8lj8f3aj59f07iFrI   # ITM: токен бота // канал: @deploy_notification_itm;
+  channel: -1002331708230   # ITM: ID чата/канала // канал: @deploy_notification_itm;
+#  token: 8465737278:AAHXmk2AuwDV-AlWx9tz1rWeUU8L8xNEOO0   # Мой тестовый токен бота // канал: @gitlub_notifications;
+#  channel: -1003001469898   # Мой тестовый ID чата/канала // канал: @gitlub_notifications;
 
 spring:
   main:
