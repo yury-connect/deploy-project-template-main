@@ -39,4 +39,9 @@
 - [Clone with HTTPS](https://git.it-mentor.tech/yury.connect/deploy-project-template-main.git)  
 
 ---
+## Раздел **HELP**:
+- [Установка **GitLab-Runner** на _Windows 10_](help_gitlab-runner.md)
+- [Работа с тэгами](help_tags.md)
+- [Создать своего бота](help_create-your-own-bot.md)
 
+---
